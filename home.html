@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">try {
+            tailwind.config = {
+                darkMode: "class",
+                theme: {
+                    extend: {
+                        "colors": {
+                            "on-primary-container": "#bf9282",
+                            "primary-fixed": "#ffdbce",
+                            "on-secondary": "#ffffff",
+                            "secondary-container": "#e1e1c9",
+                            "on-primary-fixed": "#2e140a",
+                            "surface-tint": "#7b5647",
+                            "tertiary-container": "#582500",
+                            "primary": "#32170d",
+                            "surface-container-lowest": "#ffffff",
+                            "primary-fixed-dim": "#ecbcaa",
+                            "tertiary": "#371500",
+                            "on-primary-fixed-variant": "#613e31",
+                            "surface-dim": "#e5d7cf",
+                            "on-tertiary-container": "#ee7e33",
+                            "on-background": "#211a15",
+                            "secondary": "#5e604d",
+                            "background": "#fff8f5",
+                            "secondary-fixed-dim": "#c8c8b0",
+                            "outline": "#83746f",
+                            "inverse-on-surface": "#fceee5",
+                            "inverse-primary": "#ecbcaa",
+                            "on-secondary-fixed": "#1b1d0e",
+                            "primary-container": "#4b2c20",
+                            "tertiary-fixed-dim": "#ffb68d",
+                            "secondary-fixed": "#e4e4cc",
+                            "surface-container-high": "#f4e6dd",
+                            "surface-variant": "#eee0d7",
+                            "error-container": "#ffdad6",
+                            "surface-container-highest": "#eee0d7",
+                            "on-error-container": "#93000a",
+                            "on-secondary-fixed-variant": "#474836",
+                            "on-tertiary-fixed-variant": "#763400",
+                            "outline-variant": "#d5c3bd",
+                            "tertiary-fixed": "#ffdbc9",
+                            "surface": "#fff8f5",
+                            "surface-container": "#f9ebe2",
+                            "on-surface-variant": "#504440",
+                            "on-tertiary": "#ffffff",
+                            "on-error": "#ffffff",
+                            "on-surface": "#211a15",
+                            "surface-container-low": "#fff1e8",
+                            "surface-bright": "#fff8f5",
+                            "error": "#ba1a1a",
+                            "inverse-surface": "#372f29",
+                            "on-tertiary-fixed": "#321200",
+                            "on-primary": "#ffffff",
+                            "on-secondary-container": "#636451"
+                        },
+                        "borderRadius": {
+                            "DEFAULT": "0.25rem",
+                            "lg": "0.5rem",
+                            "xl": "0.75rem",
+                            "full": "9999px"
+                        },
+                        "spacing": {
+                            "xs": "4px",
+                            "2xl": "48px",
+                            "lg": "24px",
+                            "xl": "32px",
+                            "md": "16px",
+                            "container-margin": "20px",
+                            "sm": "8px",
+                            "unit": "8px"
+                        },
+                        "fontFamily": {
+                            "body-md": ["Inter"],
+                            "label-md": ["Inter"],
+                            "label-sm": ["Inter"],
+                            "headline-xl": ["Montserrat"],
+                            "headline-lg-mobile": ["Montserrat"],
+                            "body-lg": ["Inter"],
+                            "headline-md": ["Montserrat"],
+                            "headline-lg": ["Montserrat"]
+                        },
+                        "fontSize": {
+                            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                            "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                            "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                            "headline-xl": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                            "headline-lg-mobile": ["28px", { "lineHeight": "34px", "fontWeight": "700" }],
+                            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                            "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }]
+                        }
+                    },
+                },
+            }
+        } catch (_e) { }</script>
+</head>
+
+<body class="text-on-surface">
+
+    <header
+        class="fixed top-0 w-full z-50 flex justify-between items-center px-container-margin py-sm bg-surface/80 backdrop-blur-md border-b border-outline-variant/30 shadow-sm h-16">
+        <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary text-2xl" data-icon="coffee">coffee</span>
+            <h1 class="font-headline-md text-headline-md font-bold text-primary">Coffee Ease</h1>
+        </div>
+        <div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-fixed shadow-sm">
+            <img class="w-full h-full object-cover"
+                data-alt="A close-up high-quality portrait of a smiling young adult with warm, natural lighting."
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCoVzO9H11Cr3DBwsLKe66IgQxlQU5exGJBds_UNJ-vMyWWVNK_AOiEUka5K0Vryqp60wMnM642zFryhdbYa5_RVIiGUYQzqdvA0EJgxu2j8Q1wClWxnTZE-oyd-5r5Ddhf16mwDGSLHzdsLgUdsB6R2tu28vtt6bfRK9OhGOWPIB2JALVWzO3nv_MKvR9hS5xB2z4fP61H8-b9DQq4nnrsnzbyp7v3PfnDgxTJouR5Vi1geyLstu0Pug" />
+        </div>
+    </header>
+
+    <main class="pt-24 pb-32 px-container-margin">
+        <section class="mb-lg">
+            <h2 class="font-headline-lg-mobile text-headline-lg-mobile text-primary mb-xs">Hello, Coffee Lovers!</h2>
+            <p class="font-body-md text-body-md text-on-surface-variant">Ready for your daily caffeine boost?</p>
+        </section>
+
+        <section class="mb-xl">
+            <h3 class="font-label-md text-label-md text-on-surface-variant mb-md uppercase tracking-wider">HOW DO YOU
+                WANT YOUR COFFEE?</h3>
+            <div class="grid grid-cols-2 gap-md">
+                <!-- Pickup Card -->
+                <button onclick="window.location.href='pickup.html'"
+                    class="relative flex flex-col items-start p-md bg-surface-container-low rounded-[24px] border-2 border-transparent hover:border-on-primary-container/30 active:scale-95 transition-all group overflow-hidden h-44 shadow-sm">
+                    <div class="z-10 bg-primary-container text-primary-fixed p-sm rounded-xl mb-auto">
+                        <span class="material-symbols-outlined" data-icon="storefront">storefront</span>
+                    </div>
+                    <div class="z-10 text-left">
+                        <span class="block font-headline-md text-primary">Pickup</span>
+                        <span class="block font-label-sm text-on-surface-variant">Ready in 10 mins</span>
+                    </div>
+                    <div class="absolute -right-4 -bottom-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <span class="material-symbols-outlined text-[120px]" data-icon="coffee">coffee</span>
+                    </div>
+                </button>
+
+                <!-- Delivery Card -->
+                <button
+                    class="relative flex flex-col items-start p-md bg-secondary-fixed text-primary rounded-[24px] border-2 border-transparent hover:border-on-primary-container/30 active:scale-95 transition-all group overflow-hidden h-44 shadow-sm">
+                    <div class="z-10 bg-primary text-white p-sm rounded-xl mb-auto">
+                        <span class="material-symbols-outlined" data-icon="delivery_dining">delivery_dining</span>
+                    </div>
+                    <div class="z-10 text-left">
+                        <span class="block font-headline-md">Delivery</span>
+                        <span class="block font-label-sm opacity-70">Direct to your door</span>
+                    </div>
+                    <div class="absolute -right-4 -bottom-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <span class="material-symbols-outlined text-[120px]" data-icon="moped">moped</span>
+                    </div>
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <nav
+        class="fixed bottom-0 w-full z-50 flex justify-around items-center px-4 py-2 pb-safe bg-surface/90 backdrop-blur-lg rounded-t-xl shadow-[0_-4px_12px_rgba(75,44,32,0.08)]">
+        <a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 transition-all duration-200 active:scale-90"
+            href="#">
+            <span class="material-symbols-outlined" data-icon="storefront" data-weight="fill"
+                style="font-variation-settings: 'FILL' 1;">storefront</span>
+            <span class="font-label-sm text-label-sm">Home</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 transition-all hover:bg-secondary-container/50 rounded-full active:scale-90"
+            href="history.html">
+            <span class="material-symbols-outlined" data-icon="history">history</span>
+            <span class="font-label-sm text-label-sm">Orders</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 transition-all hover:bg-secondary-container/50 rounded-full active:scale-90"
+            href="#">
+            <span class="material-symbols-outlined" data-icon="smart_toy">smart_toy</span>
+            <span class="font-label-sm text-label-sm">Chatbot</span>
+        </a>
+    </nav>
+
+    <script src="home.js">
+        // document.addEventListener('DOMContentLoaded', () => {
+        //     const isLoggedIn = localStorage.getItem('is_logged_in');
+        //     if (isLoggedIn !== 'true') {
+        //         alert('Akses ditolak! Silakan login terlebih dahulu.');
+        //         window.location.href = "login.html";
+        //         return;
+        //     }
+
+        //     const savedData = localStorage.getItem('user_account');
+        //     if (savedData) {
+        //         const userData = JSON.parse(savedData);
+        //         const namaUserEl = document.querySelector('header h1, .user-name, main h1');
+        //         if (namaUserEl) {
+        //             namaUserEl.innerHTML = `Welcome back, <span class="text-primary">${userData.name}</span>!`;
+        //         }
+        //     }
+        // });
+    </script>
+</body>
+
+</html>

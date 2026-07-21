@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Order Status - Coffee Ease</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap"
+    rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet">
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-error": "#ffffff",
+            "secondary-fixed": "#e4e4cc",
+            "on-primary-fixed": "#2e140a",
+            "primary": "#32170d",
+            "inverse-on-surface": "#fceee5",
+            "on-tertiary-fixed": "#321200",
+            "on-primary-container": "#bf9282",
+            "surface-container-high": "#f4e6dd",
+            "surface-container-lowest": "#ffffff",
+            "secondary-container": "#e1e1c9",
+            "outline": "#83746f",
+            "inverse-surface": "#372f29",
+            "surface-bright": "#fff8f5",
+            "secondary": "#5e604d",
+            "primary-container": "#4b2c20",
+            "on-secondary": "#ffffff",
+            "surface-container-highest": "#eee0d7",
+            "tertiary-container": "#582500",
+            "outline-variant": "#d5c3bd",
+            "on-tertiary-container": "#ee7e33",
+            "on-secondary-fixed-variant": "#474836",
+            "error-container": "#ffdad6",
+            "surface-container": "#f9ebe2",
+            "on-background": "#211a15",
+            "tertiary-fixed-dim": "#ffb68d",
+            "on-surface": "#211a15",
+            "inverse-primary": "#ecbcaa",
+            "on-tertiary": "#ffffff",
+            "surface-container-low": "#fff1e8",
+            "on-error-container": "#93000a",
+            "on-primary-fixed-variant": "#613e31",
+            "tertiary": "#371500",
+            "surface-dim": "#e5d7cf",
+            "on-secondary-fixed": "#1b1d0e",
+            "on-primary": "#ffffff",
+            "on-surface-variant": "#504440",
+            "primary-fixed-dim": "#ecbcaa",
+            "surface-tint": "#7b5647",
+            "tertiary-fixed": "#ffdbc9",
+            "primary-fixed": "#ffdbce",
+            "background": "#fff8f5",
+            "on-tertiary-fixed-variant": "#763400",
+            "surface-variant": "#eee0d7",
+            "surface": "#fff8f5",
+            "on-secondary-container": "#636451",
+            "error": "#ba1a1a",
+            "secondary-fixed-dim": "#c8c8b0"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "xl": "32px",
+            "container-margin": "20px",
+            "2xl": "48px",
+            "unit": "8px",
+            "md": "16px",
+            "xs": "4px",
+            "sm": "8px",
+            "lg": "24px"
+          },
+          "fontFamily": {
+            "headline-lg": ["Montserrat"],
+            "label-md": ["Inter"],
+            "body-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "label-sm": ["Inter"],
+            "headline-lg-mobile": ["Montserrat"],
+            "headline-md": ["Montserrat"],
+            "headline-xl": ["Montserrat"]
+          },
+          "fontSize": {
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "34px", "fontWeight": "700" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+            "headline-xl": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+          }
+        },
+      },
+    }
+  </script>
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    .animate-float {
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .success-checkmark {
+      stroke-dasharray: 100;
+      stroke-dashoffset: 100;
+      animation: dash 0.8s cubic-bezier(0.65, 0, 0.45, 1) forwards 0.2s;
+    }
+
+    @keyframes dash {
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-background text-on-surface font-body-md min-h-screen flex flex-col items-center">
+  <!-- Top Navigation Bar -->
+  <header
+    class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md shadow-sm flex justify-between items-center px-container-margin py-sm">
+    <div class="flex items-center gap-sm">
+      <span class="material-symbols-outlined text-primary text-headline-md-mobile" data-icon="coffee">coffee</span>
+      <h1 class="font-headline-md-mobile text-headline-md-mobile font-bold text-primary">Coffee Ease</h1>
+    </div>
+    <div class="w-10 h-10 rounded-full overflow-hidden border-2 border-outline-variant shadow-sm">
+      <img class="w-full h-full object-cover"
+        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPHiLs04uozvGywi5sdhMfkYzRa6uIJUODfXVzbQO9a4xgFjOOo5Stku0VjcLyw-1VTp-Yu9Rzg98bPHHC0myRH5VMuounes_cbYvENRBlyHSI7tqD4fULIOvlSzdpVDFvKCoTspZO0UWQsI0S1uM7-IgOL_Lv7wBhhK0N4oZ-Jrm4EiZrat3sOI3vdPIH8O6UWtgnOS1DPdx8mdW4gMemHXTyVgxOrHcFTH74A_bDphc9jmtLwtCCOA">
+    </div>
+  </header>
+
+  <main class="w-full max-w-md px-container-margin pt-24 pb-32 flex flex-col items-center">
+
+    <!-- STATE CONTAINER 1: JIKA MENUNGGU PEMBAYARAN (Waiting Payment) -->
+    <div id="waiting-payment-view" class="w-full hidden space-y-md">
+      <div
+        class="w-full bg-amber-50 rounded-[32px] p-xl flex flex-col items-center text-center border border-amber-200 shadow-sm">
+        <span class="material-symbols-outlined text-6xl text-amber-600 mb-sm animate-pulse">pending_actions</span>
+        <h2 class="font-headline-lg-mobile text-headline-lg-mobile text-amber-900 mb-xs">Awaiting Payment</h2>
+        <p class="font-body-md text-on-surface-variant max-w-[280px] mb-md">Selesaikan pembayaran sebelum waktu habis!
+        </p>
+
+        <!-- Timer 15 Menit Realtime -->
+        <div id="payment-timer"
+          class="bg-primary-container text-white px-6 py-2 rounded-full font-headline-md text-xl tracking-wider">
+          15:00
+        </div>
+      </div>
+
+      <!-- Detail Rekening Dummy untuk Simulasi -->
+      <div class="w-full bg-white rounded-2xl p-lg border border-outline-variant/30 space-y-sm">
+        <p class="text-sm text-outline">Metode Pembayaran Pilihan Anda</p>
+        <div class="flex justify-between items-center bg-surface p-3 rounded-xl border">
+          <span class="font-bold text-primary" id="waiting-method-name">Virtual Account</span>
+          <span class="text-xs bg-amber-100 text-amber-800 px-2 py-0.5 rounded">Salin</span>
+        </div>
+        <div class="pt-2 flex justify-between text-sm">
+          <span class="text-outline">Nomor Rekening/VA</span>
+          <span class="font-semibold text-primary font-mono">8832 0812 3456 7890</span>
+        </div>
+      </div>
+
+      <button id="btn-simulate-pay"
+        class="w-full bg-green-700 text-white py-4 rounded-full font-headline-md shadow-md active:scale-95 transition-all">
+        Done Payment
+      </button>
+    </div>
+
+    <!-- STATE CONTAINER 2: JIKA SUKSES TERBAYAR (Payment Success) -->
+    <div id="payment-success-view" class="w-full hidden space-y-md">
+      <!-- Success Animation & Message -->
+      <div
+        class="w-full bg-surface-container-low rounded-[32px] p-xl flex flex-col items-center text-center shadow-sm relative overflow-hidden">
+        <div class="absolute -top-10 -right-10 w-40 h-40 bg-primary-container/5 rounded-full blur-3xl"></div>
+        <div class="relative mb-md">
+          <div class="w-24 h-24 bg-primary-container rounded-full flex items-center justify-center animate-float">
+            <svg class="success-checkmark" fill="none" height="48" stroke="white" stroke_linecap="round"
+              stroke-linejoin="round" stroke-width="3" viewBox="0 0 24 24" width="48">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+        </div>
+        <h2 class="font-headline-lg-mobile text-headline-lg-mobile text-primary mb-xs">Payment Successful!</h2>
+        <p class="font-body-md text-on-surface-variant max-w-[280px]">Your order is being prepared with love.</p>
+      </div>
+
+      <!-- Order Queue Ticket -->
+      <div
+        class="w-full bg-white rounded-2xl p-lg shadow-[0px_4px_12px_rgba(75,44,32,0.08)] border border-surface-container-highest relative overflow-hidden">
+        <div class="absolute left-0 top-1/2 -translate-y-1/2 w-4 h-8 bg-background rounded-r-full -ml-2"></div>
+        <div class="absolute right-0 top-1/2 -translate-y-1/2 w-4 h-8 bg-background rounded-l-full -mr-2"></div>
+        <div class="flex flex-col items-center border-b border-dashed border-outline-variant pb-md">
+          <span class="font-label-sm text-outline uppercase tracking-widest mb-xs">QUEUE NUMBER</span>
+          <!-- 4 Digit Angka Murni Acak -->
+          <div id="queue-number-display"
+            class="font-headline-xl text-headline-xl text-primary-container font-extrabold">----</div>
+        </div>
+        <div class="pt-md grid grid-cols-2 gap-md">
+          <div class="flex flex-col">
+            <span class="font-label-sm text-outline">Estimated Completion</span>
+            <span class="font-label-md text-on-surface">15 Mins</span>
+          </div>
+          <div class="flex flex-col text-right">
+            <span class="font-label-sm text-outline">Status</span>
+            <span
+              class="font-label-md text-green-700 bg-green-50 border border-green-200 px-2 py-0.5 rounded-full inline-block self-end">Processing</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GLOBAL CONTAINER: Order Details Summary (Dinamis mengambil isi keranjang asli) -->
+    <div id="summary-section" class="w-full space-y-md mt-md mb-xl">
+      <h3 class="font-label-md text-on-surface-variant flex items-center gap-xs">
+        <span class="material-symbols-outlined text-[20px]" data-icon="receipt_long">receipt_long</span>
+        Order Summary
+      </h3>
+      <div class="bg-surface-container rounded-2xl p-md space-y-sm">
+        <!-- Items Target List -->
+        <div id="items-target-list" class="space-y-sm"></div>
+
+        <div class="pt-sm mt-sm border-t border-outline-variant flex justify-between items-center">
+          <span class="font-label-md text-on-surface font-bold">Total Payment</span>
+          <span id="total-payment-display" class="font-headline-md text-headline-md text-primary-container">Rp 0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Buttons -->
+    <div class="w-full flex flex-col gap-sm">
+      <!-- Ganti tombol Track Order History dengan ini -->
+      <button onclick="checkAndTrack()"
+        class="w-full bg-primary-container text-white py-4 rounded-full font-headline-md shadow-[0px_4px_12px_rgba(75,44,32,0.15)] active:scale-95 transition-all flex items-center justify-center gap-sm">
+        <span class="material-symbols-outlined" data-icon="route">route</span>
+        Track Order History
+      </button>
+      <button onclick="window.location.href='menu.html'"
+        class="w-full border-2 border-primary text-primary py-4 rounded-full font-headline-md active:scale-95 transition-all hover:bg-surface-container-low">
+        Back to Home
+      </button>
+    </div>
+  </main>
+
+  <script src="order_status.js">
+  </script>
+</body>
+
+</html>

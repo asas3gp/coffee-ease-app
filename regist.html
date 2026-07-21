@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Coffee Ease - Join Our Brew</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&amp;family=Inter:wght@400;500;600&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary": "#ffffff",
+                        "surface-container": "#f9ebe2",
+                        "surface-dim": "#e5d7cf",
+                        "surface-bright": "#fff8f5",
+                        "on-background": "#211a15",
+                        "on-surface": "#211a15",
+                        "outline": "#83746f",
+                        "secondary-fixed": "#e4e4cc",
+                        "on-secondary-container": "#636451",
+                        "tertiary-container": "#582500",
+                        "secondary": "#5e604d",
+                        "on-primary-fixed-variant": "#613e31",
+                        "surface-container-highest": "#eee0d7",
+                        "surface-variant": "#eee0d7",
+                        "on-tertiary-container": "#ee7e33",
+                        "tertiary-fixed": "#ffdbc9",
+                        "surface-tint": "#7b5647",
+                        "on-error": "#ffffff",
+                        "primary": "#32170d",
+                        "tertiary-fixed-dim": "#ffb68d",
+                        "outline-variant": "#d5c3bd",
+                        "inverse-on-surface": "#fceee5",
+                        "on-primary-fixed": "#2e140a",
+                        "surface-container-high": "#f4e6dd",
+                        "on-secondary-fixed": "#1b1d0e",
+                        "inverse-surface": "#372f29",
+                        "on-tertiary-fixed-variant": "#763400",
+                        "surface-container-low": "#fff1e8",
+                        "error-container": "#ffdad6",
+                        "error": "#ba1a1a",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed": "#321200",
+                        "tertiary": "#371500",
+                        "primary-container": "#4b2c20",
+                        "on-tertiary": "#ffffff",
+                        "inverse-primary": "#ecbcaa",
+                        "on-secondary-fixed-variant": "#474836",
+                        "on-surface-variant": "#504440",
+                        "on-primary-container": "#bf9282",
+                        "on-primary": "#ffffff",
+                        "background": "#fff8f5",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed-dim": "#c8c8b0",
+                        "primary-fixed": "#ffdbce",
+                        "surface": "#fff8f5",
+                        "secondary-container": "#e1e1c9",
+                        "primary-fixed-dim": "#ecbcaa"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-margin": "20px",
+                        "md": "16px",
+                        "lg": "24px",
+                        "xl": "32px",
+                        "unit": "8px",
+                        "xs": "4px",
+                        "sm": "8px",
+                        "2xl": "48px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Montserrat"],
+                        "headline-lg": ["Montserrat"],
+                        "body-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-md": ["Montserrat"],
+                        "label-md": ["Inter"],
+                        "headline-xl": ["Montserrat"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["28px", { "lineHeight": "34px", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                        "headline-xl": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .glass-effect {
+            background: rgba(255, 248, 245, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .pin-input::-webkit-outer-spin-button,
+        .pin-input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-md overflow-x-hidden">
+    <!-- Background Decoration -->
+    <div class="fixed inset-0 z-0 pointer-events-none opacity-20">
+        <div class="absolute top-[-10%] right-[-10%] w-96 h-96 bg-primary-fixed rounded-full blur-[100px]"></div>
+        <div class="absolute bottom-[-10%] left-[-10%] w-96 h-96 bg-secondary-fixed rounded-full blur-[100px]"></div>
+    </div>
+    <main
+        class="relative z-10 flex-1 flex flex-col items-center justify-center px-container-margin py-xl w-full max-w-md mx-auto">
+        <!-- Hero Header -->
+        <div class="w-full text-center mb-xl animate-fade-in">
+            <div
+                class="inline-flex items-center justify-center w-20 h-20 bg-primary-container rounded-full mb-md shadow-lg">
+                <span class="material-symbols-outlined text-on-primary-container text-[40px]"
+                    data-weight="fill">coffee</span>
+            </div>
+            <h1 class="font-headline-lg-mobile text-headline-lg-mobile text-primary mb-xs">Join the Brew</h1>
+            <p class="text-on-surface-variant font-body-md">Start your journey with Coffee Ease today.</p>
+        </div>
+        <!-- Registration Form Card -->
+        <div
+            class="w-full bg-white/60 dark:bg-surface-container/60 backdrop-blur-xl border border-outline-variant/30 rounded-[32px] p-lg shadow-sm">
+            <form class="space-y-lg" id="registrationForm">
+                <!-- Full Name -->
+                <div class="space-y-sm">
+                    <label class="font-label-md text-on-surface ml-1" for="full_name">Full Name</label>
+                    <div class="relative group">
+                        <span
+                            class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-tertiary-container transition-colors">person</span>
+                        <input
+                            class="w-full pl-12 pr-4 py-md bg-surface-container-low border border-outline-variant rounded-xl focus:ring-2 focus:ring-tertiary-container/20 focus:border-tertiary-container outline-none transition-all placeholder:text-outline/50"
+                            id="full_name" placeholder="Enter your name" required="" type="text" />
+                    </div>
+                </div>
+                <!-- Phone Number -->
+                <div class="space-y-sm">
+                    <label class="font-label-md text-on-surface ml-1" for="phone">Phone Number</label>
+                    <div class="relative group">
+                        <span
+                            class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-tertiary-container transition-colors">phone_iphone</span>
+                        <input
+                            class="w-full pl-12 pr-4 py-md bg-surface-container-low border border-outline-variant rounded-xl focus:ring-2 focus:ring-tertiary-container/20 focus:border-tertiary-container outline-none transition-all placeholder:text-outline/50"
+                            id="phone" placeholder="(+62) xxx-xxxx-xxxx" required="" type="tel" />
+                    </div>
+                </div>
+                <!-- 6-digit PIN -->
+                <div class="space-y-sm">
+                    <label class="font-label-md text-on-surface ml-1">6-digit Security PIN</label>
+                    <div class="flex justify-between gap-2" id="pin-container">
+                        <input
+                            class="pin-input w-full aspect-square text-center font-headline-md text-primary bg-surface-container-low border border-outline-variant rounded-xl focus:ring-2 focus:ring-tertiary-container/20 focus:border-tertiary-container outline-none transition-all"
+                            maxlength="1" required="" type="number" />
+                        <input
+                            class="pin-input w-full aspect-square text-center font-headline-md text-primary bg-surface-container-low border border-outline-variant rounded-xl focus:ring-2 focus:ring-tertiary-container/20 focus:border-tertiary-container outline-none transition-all"
+                            maxlength="1" required="" type="number" />
+                        <input
+                            class="pin-input w-full aspect-square text-center font-headline-md text-primary bg-surface-container-low border border-outline-variant rounded-xl focus:ring-2 focus:ring-tertiary-container/20 focus:border-tertiary-container outline-none transition-all"
+                            maxlength="1" required="" type="number" />
+                        <input
+                            class="pin-input w-full aspect-square text-center font-headline-md text-primary bg-surface-container-low border border-outline-variant rounded-xl focus:ring-2 focus:ring-tertiary-container/20 focus:border-tertiary-container outline-none transition-all"
+                            maxlength="1" required="" type="number" />
+                        <input
+                            class="pin-input w-full aspect-square text-center font-headline-md text-primary bg-surface-container-low border border-outline-variant rounded-xl focus:ring-2 focus:ring-tertiary-container/20 focus:border-tertiary-container outline-none transition-all"
+                            maxlength="1" required="" type="number" />
+                        <input
+                            class="pin-input w-full aspect-square text-center font-headline-md text-primary bg-surface-container-low border border-outline-variant rounded-xl focus:ring-2 focus:ring-tertiary-container/20 focus:border-tertiary-container outline-none transition-all"
+                            maxlength="1" required="" type="number" />
+                    </div>
+                    <p class="text-label-sm text-on-surface-variant text-center mt-xs">This PIN will be used for rapid
+                        ordering.</p>
+                </div>
+                <!-- Terms -->
+                <div class="flex items-start gap-md mt-md">
+                    <input
+                        class="mt-1 w-5 h-5 rounded border-outline-variant text-tertiary focus:ring-tertiary transition-all"
+                        id="terms" required="" type="checkbox" />
+                    <label class="text-label-sm text-on-surface-variant leading-tight" for="terms">
+                        I agree to the <a class="text-on-tertiary-container font-semibold underline" href="#">Terms of
+                            Service</a> and <a class="text-on-tertiary-container font-semibold underline"
+                            href="#">Privacy Policy</a>.
+                    </label>
+                </div>
+
+                <!-- Submit Button -->
+                <button
+                    class="w-full py-md bg-primary-container text-white font-headline-md rounded-full shadow-[0px_4px_12px_rgba(75,44,32,0.08)] active:scale-95 transition-all mt-xl flex items-center justify-center gap-2 hover:brightness-110"
+                    type="submit">
+                    <span>Register</span>
+                    <span class="material-symbols-outlined">arrow_forward</span>
+                </button>
+            </form>
+        </div>
+
+        <!-- Bottom Link -->
+        <div class="mt-xl text-center">
+            <p class="text-body-md text-on-surface-variant">
+                Already part of the family?
+                <!-- Langsung ganti href="#" jadi href="login.html" di sini -->
+                <a class="text-on-tertiary-container font-bold hover:underline transition-all" href="login.html">Sign
+                    In</a>
+            </p>
+        </div>
+    </main>
+    <script src="regist.js">
+        // // PIN input auto-focus logic
+        // const inputs = document.querySelectorAll('.pin-input');
+        // inputs.forEach((input, index) => {
+        //     // Batasi hanya menerima angka
+        //     input.addEventListener('input', (e) => {
+        //         e.target.value = e.target.value.replace(/[^0-9]/g, '');
+        //         if (e.target.value.length === 1 && index < inputs.length - 1) {
+        //             inputs[index + 1].focus();
+        //         }
+        //     });
+
+        //     input.addEventListener('keydown', (e) => {
+        //         if (e.key === 'Backspace' && !e.target.value && index > 0) {
+        //             inputs[index - 1].focus();
+        //         }
+        //     });
+        // });
+
+        // // Handle Form Submission dengan Integrasi Database Lokal (localStorage)
+        // document.getElementById('registrationForm').addEventListener('submit', (e) => {
+        //     e.preventDefault();
+
+        //     // 1. Ambil input data pengguna
+        //     const fullName = document.getElementById('full_name').value.trim();
+        //     const phone = document.getElementById('phone').value.trim();
+
+        //     // 2. Gabungkan ke-6 kotak PIN menjadi satu string PIN utuh
+        //     let pinCode = "";
+        //     inputs.forEach(input => {
+        //         pinCode += input.value;
+        //     });
+
+        //     // Validasi panjang PIN
+        //     if (pinCode.length < 6) {
+        //         alert("Harap lengkapi 6-digit Security PIN Anda!");
+        //         return;
+        //     }
+
+        //     const btn = e.target.querySelector('button[type="submit"]');
+
+        //     btn.innerHTML = `<span class="material-symbols-outlined animate-spin">progress_activity</span> <span>Creating Account...</span>`;
+        //     btn.disabled = true;
+
+        //     // --- PROSES MENYIMPAN KE DATABASE LOKAL BROWSER (localStorage) ---
+        //     const userData = {
+        //         name: fullName,
+        //         phone: phone,
+        //         pin: pinCode
+        //     };
+
+        //     // Simpan data user ke key 'user_account'
+        //     localStorage.setItem('user_account', JSON.stringify(userData));
+
+        //     // Memastikan user tidak langsung berstatus login aktif
+        //     localStorage.removeItem('is_logged_in');
+
+        //     // Simulasi delay pendaftaran & efek visual sukses
+        //     setTimeout(() => {
+        //         btn.innerHTML = `<span class="material-symbols-outlined">check_circle</span> <span>Success!</span>`;
+        //         btn.classList.replace('bg-primary-container', 'bg-secondary');
+
+        //         // Jalankan efek konfeti bawaan lo
+        //         confettiEffect();
+
+        //         // Jeda 1.5 detik setelah sukses, dialihkan ke halaman login.html
+        //         setTimeout(() => {
+        //             alert('Akun berhasil dibuat! Silakan masuk menggunakan Nomor Telepon dan PIN Anda.');
+        //             window.location.href = "login.html";
+        //         }, 1500);
+
+        //     }, 1500);
+        // }); // <-- Kunci kurung penutup yang tadi hilang sudah kembali di sini!
+
+        // function confettiEffect() {
+        //     const container = document.body;
+        //     for (let i = 0; i < 30; i++) {
+        //         const drop = document.createElement('div');
+        //         drop.style.position = 'fixed';
+        //         drop.style.left = Math.random() * 100 + 'vw';
+        //         drop.style.top = '-10px';
+        //         drop.style.width = '8px';
+        //         drop.style.height = '8px';
+        //         drop.style.backgroundColor = i % 2 === 0 ? '#D2691E' : '#4B2C20';
+        //         drop.style.borderRadius = '50%';
+        //         drop.style.zIndex = '100';
+        //         drop.style.pointerEvents = 'none';
+        //         container.appendChild(drop);
+
+        //         const animation = drop.animate([
+        //             { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+        //             { transform: `translateY(100vh) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+        //         ], {
+        //             duration: 1000 + Math.random() * 1000,
+        //             easing: 'cubic-bezier(0, .9, .57, 1)'
+        //         });
+
+        //         animation.onfinish = () => drop.remove();
+        //     }
+        // }
+    </script>
+</body>
+
+</html>

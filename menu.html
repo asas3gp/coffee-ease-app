@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Coffee Ease - Menu</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-container": "#bf9282",
+                        "primary-fixed": "#ffdbce",
+                        "on-secondary": "#ffffff",
+                        "secondary-container": "#e1e1c9",
+                        "on-primary-fixed": "#2e140a",
+                        "surface-tint": "#7b5647",
+                        "tertiary-container": "#582500",
+                        "primary": "#32170d",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed-dim": "#ecbcaa",
+                        "tertiary": "#371500",
+                        "on-primary-fixed-variant": "#613e31",
+                        "surface-dim": "#e5d7cf",
+                        "on-tertiary-container": "#ee7e33",
+                        "on-background": "#211a15",
+                        "secondary": "#5e604d",
+                        "background": "#fff8f5",
+                        "secondary-fixed-dim": "#c8c8b0",
+                        "outline": "#83746f",
+                        "inverse-on-surface": "#fceee5",
+                        "inverse-primary": "#ecbcaa",
+                        "on-secondary-fixed": "#1b1d0e",
+                        "primary-container": "#4b2c20",
+                        "tertiary-fixed-dim": "#ffb68d",
+                        "secondary-fixed": "#e4e4cc",
+                        "surface-container-high": "#f4e6dd",
+                        "surface-variant": "#eee0d7",
+                        "error-container": "#ffdad6",
+                        "surface-container-highest": "#eee0d7",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed-variant": "#474836",
+                        "on-tertiary-fixed-variant": "#763400",
+                        "outline-variant": "#d5c3bd",
+                        "tertiary-fixed": "#ffdbc9",
+                        "surface": "#fff8f5",
+                        "surface-container": "#f9ebe2",
+                        "on-surface-variant": "#504440",
+                        "on-tertiary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "on-surface": "#211a15",
+                        "surface-container-low": "#fff1e8",
+                        "surface-bright": "#fff8f5",
+                        "error": "#ba1a1a",
+                        "inverse-surface": "#372f29",
+                        "on-tertiary-fixed": "#321200",
+                        "on-primary": "#ffffff",
+                        "on-secondary-container": "#636451"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "2xl": "48px",
+                        "lg": "24px",
+                        "xl": "32px",
+                        "md": "16px",
+                        "container-margin": "20px",
+                        "sm": "8px",
+                        "unit": "8px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-xl": ["Montserrat"],
+                        "headline-lg-mobile": ["Montserrat"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Montserrat"],
+                        "headline-lg": ["Montserrat"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "headline-xl": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "34px", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .glass-nav {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-background font-body-md min-h-screen pb-32">
+    <header
+        class="fixed top-0 w-full z-50 flex justify-between items-center px-container-margin py-sm bg-surface/80 backdrop-blur-md shadow-sm border-b border-outline-variant/30">
+        <div class="flex items-center gap-sm">
+            <span class="material-symbols-outlined text-primary" data-icon="coffee">coffee</span>
+            <h1 class="font-headline-md text-headline-md font-bold text-primary">Coffee Ease</h1>
+        </div>
+        <div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-fixed">
+            <img alt="Profile" class="w-full h-full object-cover"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-150nJhqC9erKkOQ4M6aHO_ctiCnjNjNw7FOaRMOeQ7Ii6CQ0sMpaUqcGm443PWqWpJHsTb5kQWklam0ec-vyyQWW5M98913PO631sQdgYirBNDzcB-nROkMFEkh_a6sfpBRIxDHTBqrwblNcdrQOILi9IoV2cELrvlpPVPCOVN-D3YHjE2IdF3_iyLWoYRcS0CAy8_zOIo1SbNJ3vOpUV-BzZ8TqIG5Ps-UXJJROOF9AKqxOsY6UbQ" />
+        </div>
+    </header>
+
+    <main class="pt-20 px-container-margin">
+        <section class="mt-md mb-lg">
+            <div
+                class="bg-surface-container-low p-md rounded-xl border border-outline-variant/20 flex items-center justify-between">
+                <div>
+                    <p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">ORDERING
+                        FROM</p>
+                    <h2 id="store-name-display" class="font-headline-md text-headline-md text-primary">Select a store...
+                    </h2>
+                    <!-- Cari bagian ini dan tambahkan id="store-distance-display" -->
+                    <p class="font-body-md text-body-md text-on-surface-variant flex items-center gap-xs">
+                        <span class="material-symbols-outlined text-[18px]" data-icon="location_on">location_on</span>
+                        <span id="store-distance-display"> km</span> away • Open until 10 PM
+                    </p>
+                </div>
+                <button onclick="window.location.href='pickup.html'"
+                    class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container hover:bg-secondary-container/80 transition-colors">
+                    <span class="material-symbols-outlined" data-icon="swap_horiz">swap_horiz</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Container Grid Menu -->
+        <section id="menu-grid" class="grid grid-cols-2 gap-md">
+            <!-- Data akan di-render otomatis oleh menu.js -->
+        </section>
+    </main>
+
+    <!-- Floating Checkout Bar -->
+    <div id="floating-checkout-bar"
+        class="fixed bottom-24 left-container-margin right-container-margin z-[9999] transform transition-all duration-300"
+        style="display: none;">
+        <div
+            class="bg-primary shadow-2xl rounded-2xl p-4 flex items-center justify-between border border-primary-fixed/20">
+            <div class="flex items-center gap-md">
+                <div
+                    class="w-10 h-10 bg-primary-container rounded-lg flex items-center justify-center text-on-primary-container">
+                    <span class="material-symbols-outlined" data-icon="shopping_bag">shopping_bag</span>
+                </div>
+                <div>
+                    <p id="checkout-qty-text" class="text-white font-bold text-body-md">0 Item Terpilih</p>
+                    <p id="checkout-price-text" class="text-primary-fixed text-label-sm">Rp 0</p>
+                </div>
+            </div>
+            <button id="btn-go-to-checkout" style="pointer-events: auto;" onclick="window.location.href='checkout.html'"
+                class="bg-primary-fixed text-on-primary-fixed px-6 py-2.5 rounded-xl font-bold hover:bg-white transition-colors flex items-center gap-sm">
+                Checkout
+                <span class="material-symbols-outlined text-[20px]" data-icon="arrow_forward">arrow_forward</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="list_menu.js"></script>
+    <script src="menu.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            renderMenu(); // Fungsi dari menu.js
+            updateFloatingBar(); // Fungsi dari menu.js atau main.js
+        });
+    </script>
+</body>
+
+</html>
